@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <!-- UML-style hollow triangle arrowhead for inheritance -->
+    <marker id="inherit" markerWidth="12" markerHeight="10" refX="12" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,5 L0,10 Z" fill="white" stroke="#555" stroke-width="1.5"/>
+    </marker>
+    <!-- Solid arrow for composition/dashed relationships -->
+    <marker id="dashArr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#999"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="112%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="780" rx="0" fill="#fafbfc"/>
+
+  <!-- ══════════════ TITLE ══════════════ -->
+  <rect x="0" y="0" width="1000" height="50" fill="#1e293b"/>
+  <text x="500" y="32" text-anchor="middle" font-size="19" font-weight="bold" fill="white" letter-spacing="0.5">Java 21 — SequencedCollection Type Hierarchy (JEP 431)</text>
+
+  <!-- ══════════════ LEGEND ══════════════ -->
+  <rect x="30" y="62" width="16" height="16" rx="2" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="52" y="76" font-size="11" fill="#475569">Interface</text>
+  <rect x="130" y="62" width="16" height="16" rx="2" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="152" y="76" font-size="11" fill="#475569">Class (Implementation)</text>
+  <line x1="280" y1="70" x2="310" y2="70" stroke="#555" stroke-width="1.5"/>
+  <polygon points="310,66 318,70 310,74" fill="white" stroke="#555" stroke-width="1.2"/>
+  <text x="324" y="76" font-size="11" fill="#475569">Extends / Implements</text>
+
+  <!-- ══════════════ COLLECTION HIERARCHY (left side) ══════════════ -->
+
+  <!-- ── Level 0: Collection<E> ── -->
+  <rect x="310" y="100" width="200" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="410" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">Collection&lt;E&gt;</text>
+
+  <!-- ── Level 1: Set<E> ── -->
+  <rect x="60" y="230" width="160" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="140" y="258" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">Set&lt;E&gt;</text>
+  <!-- Arrow: Set → Collection -->
+  <line x1="140" y1="230" x2="140" y2="170" stroke="#555" stroke-width="1.8"/>
+  <line x1="140" y1="170" x2="410" y2="170" stroke="#555" stroke-width="1.8"/>
+  <line x1="410" y1="170" x2="410" y2="144" stroke="#555" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ── Level 1: SequencedCollection<E> ── -->
+  <rect x="280" y="230" width="260" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="410" y="258" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">SequencedCollection&lt;E&gt;</text>
+  <!-- Arrow: SequencedCollection → Collection -->
+  <line x1="410" y1="230" x2="410" y2="144" stroke="#555" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ── Level 1: List<E> ── -->
+  <rect x="580" y="230" width="160" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="660" y="258" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">List&lt;E&gt;</text>
+  <!-- Arrow: List → Collection -->
+  <line x1="660" y1="230" x2="660" y2="170" stroke="#555" stroke-width="1.8"/>
+  <line x1="660" y1="170" x2="410" y2="170" stroke="#555" stroke-width="1.8"/>
+  <line x1="410" y1="170" x2="410" y2="144" stroke="#555" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ── Level 2: SequencedSet<E> ── -->
+  <rect x="180" y="355" width="240" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="300" y="383" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">SequencedSet&lt;E&gt;</text>
+  <!-- Arrow: SequencedSet → SequencedCollection -->
+  <line x1="370" y1="355" x2="410" y2="274" stroke="#555" stroke-width="1.8" marker-end="url(#inherit)"/>
+  <!-- Arrow: SequencedSet → Set -->
+  <line x1="230" y1="355" x2="140" y2="274" stroke="#555" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ══════════════ MAP HIERARCHY (right side) ══════════════ -->
+
+  <!-- ── Level 0: Map<K,V> ── -->
+  <rect x="700" y="100" width="200" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="800" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">Map&lt;K,V&gt;</text>
+
+  <!-- ── Level 1: SequencedMap<K,V> ── -->
+  <rect x="680" y="230" width="240" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+  <text x="800" y="258" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">SequencedMap&lt;K,V&gt;</text>
+  <!-- Arrow: SequencedMap → Map -->
+  <line x1="800" y1="230" x2="800" y2="144" stroke="#555" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ══════════════ METHOD ANNOTATIONS ══════════════ -->
+
+  <!-- SequencedCollection methods -->
+  <rect x="275" y="280" width="270" height="40" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="410" y="296" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">getFirst · getLast</text>
+  <text x="410" y="310" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">addFirst · addLast · removeFirst · removeLast · reversed</text>
+
+  <!-- SequencedSet annotation -->
+  <rect x="175" y="405" width="250" height="24" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="300" y="421" text-anchor="middle" font-size="10" fill="#166534" font-weight="600">SequencedCollection + Set (no duplicates)</text>
+
+  <!-- SequencedMap methods -->
+  <rect x="675" y="280" width="250" height="40" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="800" y="296" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">firstEntry · lastEntry</text>
+  <text x="800" y="310" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">putFirst · putLast · reversed</text>
+
+  <!-- ══════════════ SEPARATOR ══════════════ -->
+  <line x1="30" y1="455" x2="970" y2="455" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="500" y="448" text-anchor="middle" font-size="12" fill="#94a3b8" font-weight="600" letter-spacing="2">IMPLEMENTATIONS</text>
+
+  <!-- ══════════════ COLLECTION IMPLEMENTATIONS ══════════════ -->
+
+  <!-- ── ArrayList<E> ── -->
+  <rect x="155" y="510" width="180" height="56" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2" filter="url(#sh)"/>
+  <text x="245" y="534" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">ArrayList&lt;E&gt;</text>
+  <text x="245" y="552" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="500">SequencedCollection + List</text>
+  <!-- Arrow: ArrayList → SequencedCollection -->
+  <line x1="280" y1="510" x2="410" y2="320" stroke="#22c55e" stroke-width="1.8" marker-end="url(#inherit)"/>
+  <!-- Arrow: ArrayList → List -->
+  <line x1="220" y1="510" x2="660" y2="274" stroke="#22c55e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ── LinkedList<E> ── -->
+  <rect x="410" y="510" width="180" height="56" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2" filter="url(#sh)"/>
+  <text x="500" y="534" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">LinkedList&lt;E&gt;</text>
+  <text x="500" y="552" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="500">SequencedCollection + List + Deque</text>
+  <!-- Arrow: LinkedList → SequencedCollection -->
+  <line x1="500" y1="510" x2="410" y2="320" stroke="#22c55e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ── ArrayDeque<E> ── -->
+  <rect x="665" y="510" width="180" height="56" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2" filter="url(#sh)"/>
+  <text x="755" y="534" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">ArrayDeque&lt;E&gt;</text>
+  <text x="755" y="552" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="500">SequencedCollection + Deque</text>
+  <!-- Arrow: ArrayDeque → SequencedCollection -->
+  <line x1="755" y1="510" x2="410" y2="320" stroke="#22c55e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ══════════════ SET IMPLEMENTATION ══════════════ -->
+
+  <!-- ── LinkedHashSet<E> ── -->
+  <rect x="155" y="620" width="200" height="56" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2" filter="url(#sh)"/>
+  <text x="255" y="644" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">LinkedHashSet&lt;E&gt;</text>
+  <text x="255" y="662" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="500">SequencedSet + Set</text>
+  <!-- Arrow: LinkedHashSet → SequencedSet -->
+  <line x1="255" y1="620" x2="300" y2="399" stroke="#22c55e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ══════════════ MAP IMPLEMENTATION ══════════════ -->
+
+  <!-- ── LinkedHashMap<K,V> ── -->
+  <rect x="680" y="620" width="240" height="56" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2" filter="url(#sh)"/>
+  <text x="800" y="644" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">LinkedHashMap&lt;K,V&gt;</text>
+  <text x="800" y="662" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="500">SequencedMap + Map</text>
+  <!-- Arrow: LinkedHashMap → SequencedMap -->
+  <line x1="800" y1="620" x2="800" y2="274" stroke="#22c55e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- ══════════════ NOTE ══════════════ -->
+  <rect x="410" y="620" width="220" height="56" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="520" y="642" text-anchor="middle" font-size="11" fill="#854d0e" font-weight="bold">TreeSet / TreeMap</text>
+  <text x="520" y="658" text-anchor="middle" font-size="10" fill="#a16207">Implement SequencedSet/Map</text>
+  <text x="520" y="672" text-anchor="middle" font-size="9" fill="#ca8a04">(sorted by natural ordering)</text>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <rect x="0" y="710" width="1000" height="30" fill="#f1f5f9"/>
+  <text x="500" y="730" text-anchor="middle" font-size="11" fill="#94a3b8">Java 21 — JEP 431: Sequenced Collections | Blue = Interface | Green = Implementation</text>
+</svg>
