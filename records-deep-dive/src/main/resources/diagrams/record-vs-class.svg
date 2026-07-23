@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="720" fill="#fafbfc"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1000" height="50" fill="#1e293b"/>
+  <text x="500" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Record vs Class — Anatomy Comparison (JEP 395)</text>
+
+  <!-- ════ LEFT: Classical POJO ════ -->
+  <rect x="30" y="68" width="455" height="38" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="257" y="93" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">Traditional Class (POJO) — ~50 lines</text>
+
+  <rect x="30" y="116" width="455" height="290" rx="8" fill="#1e1e2e" filter="url(#ds)"/>
+  <text x="50" y="138" font-size="11" fill="#f87171" font-family="monospace">public class Point {</text>
+  <text x="50" y="156" font-size="11" fill="#c3e88d" font-family="monospace">    private final int x;</text>
+  <text x="50" y="174" font-size="11" fill="#c3e88d" font-family="monospace">    private final int y;</text>
+  <text x="50" y="192" font-size="11" fill="#94a3b8" font-family="monospace"></text>
+  <text x="50" y="210" font-size="11" fill="#c3e88d" font-family="monospace">    public Point(int x, int y) {</text>
+  <text x="50" y="228" font-size="11" fill="#c3e88d" font-family="monospace">        this.x = x; this.y = y;</text>
+  <text x="50" y="246" font-size="11" fill="#c3e88d" font-family="monospace">    }</text>
+  <text x="50" y="264" font-size="11" fill="#c3e88d" font-family="monospace">    public int x() { return x; }</text>
+  <text x="50" y="282" font-size="11" fill="#c3e88d" font-family="monospace">    public int y() { return y; }</text>
+  <text x="50" y="300" font-size="11" fill="#94a3b8" font-family="monospace">    // + equals(), hashCode()</text>
+  <text x="50" y="318" font-size="11" fill="#94a3b8" font-family="monospace">    // + toString()</text>
+  <text x="50" y="336" font-size="11" fill="#94a3b8" font-family="monospace">    // = ~50 lines total</text>
+  <text x="50" y="354" font-size="11" fill="#f87171" font-family="monospace">}</text>
+  <text x="50" y="380" font-size="11" fill="#94a3b8" font-family="monospace">// Error-prone: forget a field in equals() -> subtle bugs</text>
+  <text x="50" y="398" font-size="11" fill="#94a3b8" font-family="monospace">// Inconsistent: each developer writes it differently</text>
+
+  <!-- ════ RIGHT: Record ════ -->
+  <rect x="515" y="68" width="455" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="742" y="93" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">Java Record — 1 line</text>
+
+  <rect x="515" y="116" width="455" height="180" rx="8" fill="#1e1e2e" filter="url(#ds)"/>
+  <text x="535" y="142" font-size="14" fill="#4ade80" font-family="monospace" font-weight="bold">public record Point(int x, int y) {}</text>
+  <text x="535" y="170" font-size="11" fill="#94a3b8" font-family="monospace">// That single line generates:</text>
+  <text x="535" y="190" font-size="11" fill="#c3e88d" font-family="monospace">  &#x2022; private final int x, y;</text>
+  <text x="535" y="208" font-size="11" fill="#c3e88d" font-family="monospace">  &#x2022; public Point(int x, int y)  // canonical constructor</text>
+  <text x="535" y="226" font-size="11" fill="#c3e88d" font-family="monospace">  &#x2022; public int x() / y()        // accessor methods</text>
+  <text x="535" y="244" font-size="11" fill="#c3e88d" font-family="monospace">  &#x2022; equals(Object) / hashCode() / toString()</text>
+  <text x="535" y="264" font-size="11" fill="#94a3b8" font-family="monospace">// Compiler-generated, always consistent, always correct</text>
+
+  <!-- What's auto-generated boxes -->
+  <rect x="515" y="310" width="215" height="90" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="622" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Auto-Generated</text>
+  <text x="525" y="348" font-size="11" fill="#166534">&#x2713; Constructor (canonical)</text>
+  <text x="525" y="364" font-size="11" fill="#166534">&#x2713; Accessors: x(), y()</text>
+  <text x="525" y="380" font-size="11" fill="#166534">&#x2713; equals() + hashCode()</text>
+  <text x="525" y="396" font-size="11" fill="#166534">&#x2713; toString()</text>
+
+  <rect x="755" y="310" width="200" height="90" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="855" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">You CAN Add</text>
+  <text x="765" y="348" font-size="11" fill="#b45309">&#x2713; Compact constructor</text>
+  <text x="765" y="364" font-size="11" fill="#b45309">&#x2713; Custom methods</text>
+  <text x="765" y="380" font-size="11" fill="#b45309">&#x2713; Static fields/methods</text>
+  <text x="765" y="396" font-size="11" fill="#b45309">&#x2713; Implement interfaces</text>
+
+  <!-- ════ BOTTOM: Line Count Comparison ════ -->
+  <rect x="30" y="425" width="940" height="280" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1" filter="url(#ds)"/>
+  <text x="500" y="455" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">What Records Eliminate</text>
+
+  <!-- Old way items -->
+  <rect x="50" y="475" width="280" height="210" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="190" y="498" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Traditional Class Requires</text>
+  <text x="60" y="520" font-size="11" fill="#991b1b">&#x2717; private final fields (manual)</text>
+  <text x="60" y="540" font-size="11" fill="#991b1b">&#x2717; Constructor (manual assignment)</text>
+  <text x="60" y="560" font-size="11" fill="#991b1b">&#x2717; Getter methods (manual)</text>
+  <text x="60" y="580" font-size="11" fill="#991b1b">&#x2717; equals() (manual, error-prone)</text>
+  <text x="60" y="600" font-size="11" fill="#991b1b">&#x2717; hashCode() (manual, must match equals)</text>
+  <text x="60" y="620" font-size="11" fill="#991b1b">&#x2717; toString() (manual)</text>
+  <text x="60" y="640" font-size="11" fill="#991b1b">&#x2717; Immutability (manual enforcement)</text>
+  <text x="60" y="670" font-size="12" font-weight="bold" fill="#991b1b">= ~50 lines per DTO</text>
+
+  <!-- Record way items -->
+  <rect x="370" y="475" width="260" height="210" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="500" y="498" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Provides</text>
+  <text x="380" y="520" font-size="11" fill="#166534">&#x2713; private final fields (auto)</text>
+  <text x="380" y="540" font-size="11" fill="#166534">&#x2713; Canonical constructor (auto)</text>
+  <text x="380" y="560" font-size="11" fill="#166534">&#x2713; Accessor methods (auto)</text>
+  <text x="380" y="580" font-size="11" fill="#166534">&#x2713; equals() (auto, correct)</text>
+  <text x="380" y="600" font-size="11" fill="#166534">&#x2713; hashCode() (auto, consistent)</text>
+  <text x="380" y="620" font-size="11" fill="#166534">&#x2713; toString() (auto, readable)</text>
+  <text x="380" y="640" font-size="11" fill="#166534">&#x2713; Immutability (enforced by JVM)</text>
+  <text x="380" y="670" font-size="12" font-weight="bold" fill="#166534">= 1 line</text>
+
+  <!-- Arrow -->
+  <line x1="640" y1="580" x2="690" y2="580" stroke="#64748b" stroke-width="2"/>
+  <polygon points="690,574 704,580 690,586" fill="#64748b"/>
+
+  <!-- Savings callout -->
+  <rect x="720" y="530" width="230" height="100" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="835" y="558" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">98% Less Code</text>
+  <text x="835" y="578" text-anchor="middle" font-size="24" font-weight="bold" fill="#3b82f6">50 lines</text>
+  <text x="835" y="595" text-anchor="middle" font-size="16" fill="#94a3b8">down to</text>
+  <text x="835" y="618" text-anchor="middle" font-size="24" font-weight="bold" fill="#16a34a">1 line</text>
+</svg>

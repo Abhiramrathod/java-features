@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="750" fill="#fafbfc"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1000" height="50" fill="#1e293b"/>
+  <text x="500" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Lombok Annotations vs Java Records — Equivalence Map</text>
+
+  <!-- Column headers -->
+  <rect x="30" y="68" width="280" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="170" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">Lombok Annotation</text>
+
+  <rect x="360" y="68" width="280" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="500" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Record Equivalent</text>
+
+  <rect x="690" y="68" width="280" height="36" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="830" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">Verdict</text>
+
+  <!-- Row 1: @Data -->
+  <rect x="30" y="116" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="137" font-size="13" font-weight="bold" fill="#991b1b">@Data</text>
+  <text x="50" y="155" font-size="11" fill="#991b1b">getters, setters, equals, hashCode, toString</text>
+
+  <line x1="310" y1="141" x2="360" y2="141" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,135 374,141 360,147" fill="#64748b"/>
+
+  <rect x="360" y="116" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="380" y="137" font-size="13" font-weight="bold" fill="#166534">record User(String name) {}</text>
+  <text x="380" y="155" font-size="11" fill="#166534">Immutable by default, no setters</text>
+
+  <rect x="690" y="116" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="830" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Wins</text>
+
+  <!-- Row 2: @Value -->
+  <rect x="30" y="178" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="199" font-size="13" font-weight="bold" fill="#991b1b">@Value</text>
+  <text x="50" y="217" font-size="11" fill="#991b1b">Immutable class, final fields</text>
+
+  <line x1="310" y1="203" x2="360" y2="203" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,197 374,203 360,209" fill="#64748b"/>
+
+  <rect x="360" y="178" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="380" y="199" font-size="13" font-weight="bold" fill="#166534">record Point(int x, int y) {}</text>
+  <text x="380" y="217" font-size="11" fill="#166534">Identical behavior, JVM-enforced</text>
+
+  <rect x="690" y="178" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="830" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Wins</text>
+
+  <!-- Row 3: @Getter / @Setter -->
+  <rect x="30" y="240" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="261" font-size="13" font-weight="bold" fill="#991b1b">@Getter / @Setter</text>
+  <text x="50" y="279" font-size="11" fill="#991b1b">Individual access control</text>
+
+  <line x1="310" y1="265" x2="360" y2="265" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,259 374,265 360,271" fill="#64748b"/>
+
+  <rect x="360" y="240" width="280" height="50" rx="6" fill="#fffbeb" stroke="#fbbf24" stroke-width="1"/>
+  <text x="380" y="261" font-size="13" font-weight="bold" fill="#b45309">Auto: name() — No setters</text>
+  <text x="380" y="279" font-size="11" fill="#b45309">Records are immutable by design</text>
+
+  <rect x="690" y="240" width="280" height="50" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="830" y="269" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Tie — Depends on needs</text>
+
+  <!-- Row 4: @Builder -->
+  <rect x="30" y="302" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="323" font-size="13" font-weight="bold" fill="#991b1b">@Builder</text>
+  <text x="50" y="341" font-size="11" fill="#991b1b">Fluent builder pattern, auto-generated</text>
+
+  <line x1="310" y1="327" x2="360" y2="327" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,321 374,327 360,333" fill="#64748b"/>
+
+  <rect x="360" y="302" width="280" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="380" y="323" font-size="13" font-weight="bold" fill="#991b1b">Manual builder class (15+ lines)</text>
+  <text x="380" y="341" font-size="11" fill="#991b1b">No auto-builder in records</text>
+
+  <rect x="690" y="302" width="280" height="50" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="830" y="331" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Lombok Wins</text>
+
+  <!-- Row 5: @ToString -->
+  <rect x="30" y="364" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="385" font-size="13" font-weight="bold" fill="#991b1b">@ToString</text>
+  <text x="50" y="403" font-size="11" fill="#991b1b">Custom toString with exclusions</text>
+
+  <line x1="310" y1="389" x2="360" y2="389" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,383 374,389 360,395" fill="#64748b"/>
+
+  <rect x="360" y="364" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="380" y="385" font-size="13" font-weight="bold" fill="#166534">Auto-generated, override to customize</text>
+  <text x="380" y="403" font-size="11" fill="#166534">Same flexibility, less boilerplate</text>
+
+  <rect x="690" y="364" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="830" y="393" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Wins</text>
+
+  <!-- Row 6: @EqualsAndHashCode -->
+  <rect x="30" y="426" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="447" font-size="13" font-weight="bold" fill="#991b1b">@EqualsAndHashCode</text>
+  <text x="50" y="465" font-size="11" fill="#991b1b">Selective field comparison</text>
+
+  <line x1="310" y1="451" x2="360" y2="451" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,445 374,451 360,457" fill="#64748b"/>
+
+  <rect x="360" y="426" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="380" y="447" font-size="13" font-weight="bold" fill="#166534">Auto-generated, override to customize</text>
+  <text x="380" y="465" font-size="11" fill="#166534">Always correct, always consistent</text>
+
+  <rect x="690" y="426" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="830" y="455" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Wins</text>
+
+  <!-- Row 7: @RequiredArgsConstructor -->
+  <rect x="30" y="488" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="509" font-size="13" font-weight="bold" fill="#991b1b">@RequiredArgsConstructor</text>
+  <text x="50" y="527" font-size="11" fill="#991b1b">Constructor for final fields only</text>
+
+  <line x1="310" y1="513" x2="360" y2="513" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,507 374,513 360,519" fill="#64748b"/>
+
+  <rect x="360" y="488" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="380" y="509" font-size="13" font-weight="bold" fill="#166534">Canonical constructor (all components)</text>
+  <text x="380" y="527" font-size="11" fill="#166534">Same result, zero boilerplate</text>
+
+  <rect x="690" y="488" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="830" y="517" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Wins</text>
+
+  <!-- Row 8: @NoArgsConstructor -->
+  <rect x="30" y="550" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="571" font-size="13" font-weight="bold" fill="#991b1b">@NoArgsConstructor</text>
+  <text x="50" y="589" font-size="11" fill="#991b1b">No-arg constructor for frameworks</text>
+
+  <line x1="310" y1="575" x2="360" y2="575" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,569 374,575 360,581" fill="#64748b"/>
+
+  <rect x="360" y="550" width="280" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="380" y="571" font-size="13" font-weight="bold" fill="#991b1b">NOT POSSIBLE — records have no no-arg ctor</text>
+  <text x="380" y="589" font-size="11" fill="#991b1b">Use factory method or compact ctor</text>
+
+  <rect x="690" y="550" width="280" height="50" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="830" y="579" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Lombok Wins</text>
+
+  <!-- Row 9: @AllArgsConstructor -->
+  <rect x="30" y="612" width="280" height="50" rx="6" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+  <text x="50" y="633" font-size="13" font-weight="bold" fill="#991b1b">@AllArgsConstructor</text>
+  <text x="50" y="651" font-size="11" fill="#991b1b">Constructor for all fields</text>
+
+  <line x1="310" y1="637" x2="360" y2="637" stroke="#64748b" stroke-width="2"/>
+  <polygon points="360,631 374,637 360,643" fill="#64748b"/>
+
+  <rect x="360" y="612" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="380" y="633" font-size="13" font-weight="bold" fill="#166534">Canonical constructor (auto)</text>
+  <text x="380" y="651" font-size="11" fill="#166534">Identical behavior, zero code</text>
+
+  <rect x="690" y="612" width="280" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="830" y="641" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Record Wins</text>
+
+  <!-- Bottom summary -->
+  <rect x="30" y="680" width="940" height="50" rx="8" fill="#1e293b"/>
+  <text x="150" y="710" font-size="14" font-weight="bold" fill="#4ade80">Records Win: 6</text>
+  <text x="370" y="710" font-size="14" font-weight="bold" fill="#f87171">Lombok Wins: 2</text>
+  <text x="590" y="710" font-size="14" font-weight="bold" fill="#fbbf24">Tie: 1</text>
+  <text x="780" y="710" font-size="12" fill="#94a3b8">Records replace most Lombok DTO annotations</text>
+</svg>

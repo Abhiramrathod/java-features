@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="700" fill="#fafbfc"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1000" height="50" fill="#1e293b"/>
+  <text x="500" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Java Records — Features, Anatomy &amp; Real-World Use Cases</text>
+
+  <!-- ════ Anatomy ════ -->
+  <rect x="30" y="68" width="440" height="200" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1" filter="url(#ds)"/>
+  <text x="250" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Record Anatomy</text>
+
+  <rect x="50" y="105" width="400" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="250" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">record Person(String name, int age) {}</text>
+
+  <text x="60" y="155" font-size="11" fill="#64748b" font-weight="600">Auto-generated members:</text>
+
+  <rect x="50" y="165" width="195" height="90" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="60" y="183" font-size="11" fill="#166534" font-family="monospace">Person(String, int)</text>
+  <text x="60" y="199" font-size="10" fill="#4ade80">canonical constructor</text>
+  <text x="60" y="217" font-size="11" fill="#166534" font-family="monospace">String name()</text>
+  <text x="60" y="233" font-size="11" fill="#166534" font-family="monospace">int age()</text>
+  <text x="60" y="249" font-size="10" fill="#4ade80">accessor methods</text>
+
+  <rect x="255" y="165" width="195" height="90" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="265" y="183" font-size="11" fill="#166534" font-family="monospace">equals(Object)</text>
+  <text x="265" y="199" font-size="11" fill="#166534" font-family="monospace">hashCode()</text>
+  <text x="265" y="215" font-size="11" fill="#166534" font-family="monospace">toString()</text>
+  <text x="265" y="235" font-size="10" fill="#4ade80">value-based equality</text>
+  <text x="265" y="249" font-size="10" fill="#4ade80">auto-generated, correct</text>
+
+  <!-- ════ Why Records ════ -->
+  <rect x="500" y="68" width="470" height="200" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1" filter="url(#ds)"/>
+  <text x="735" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Why Records Were Introduced</text>
+
+  <text x="520" y="118" font-size="12" fill="#dc2626" font-weight="bold">Problem (pre-Java 16):</text>
+  <text x="520" y="138" font-size="11" fill="#64748b">&#x2022; DTOs/POJOs = 50-100 lines of boilerplate</text>
+  <text x="520" y="156" font-size="11" fill="#64748b">&#x2022; equals()/hashCode() bugs are common</text>
+  <text x="520" y="174" font-size="11" fill="#64748b">&#x2022; No language-level immutability guarantee</text>
+
+  <text x="520" y="200" font-size="12" fill="#16a34a" font-weight="bold">Solution (JEP 395):</text>
+  <text x="520" y="220" font-size="11" fill="#64748b">&#x2022; One-line data carrier declaration</text>
+  <text x="520" y="238" font-size="11" fill="#64748b">&#x2022; Compiler-generated, always-correct methods</text>
+  <text x="520" y="256" font-size="11" fill="#64748b">&#x2022; Immutable by JVM enforcement</text>
+
+  <!-- ════ Use Cases ════ -->
+  <rect x="30" y="290" width="940" height="200" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1" filter="url(#ds)"/>
+  <text x="500" y="315" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Real-World Use Cases</text>
+
+  <!-- DTO -->
+  <rect x="50" y="335" width="175" height="140" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="137" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">API DTO</text>
+  <text x="60" y="375" font-size="10" fill="#333" font-family="monospace">record User(</text>
+  <text x="60" y="389" font-size="10" fill="#333" font-family="monospace">  String name,</text>
+  <text x="60" y="403" font-size="10" fill="#333" font-family="monospace">  String email,</text>
+  <text x="60" y="417" font-size="10" fill="#333" font-family="monospace">  int age) {}</text>
+  <text x="60" y="437" font-size="10" fill="#64748b">JSON serialization</text>
+  <text x="60" y="451" font-size="10" fill="#64748b">API responses</text>
+  <text x="60" y="465" font-size="10" fill="#64748b">Map/Set keys</text>
+
+  <!-- Value Object -->
+  <rect x="245" y="335" width="175" height="140" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="332" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Value Object</text>
+  <text x="255" y="375" font-size="10" fill="#333" font-family="monospace">record Money(</text>
+  <text x="255" y="389" font-size="10" fill="#333" font-family="monospace">  double amount,</text>
+  <text x="255" y="403" font-size="10" fill="#333" font-family="monospace">  String currency) {</text>
+  <text x="255" y="417" font-size="10" fill="#c3e88d" font-family="monospace">  // validation here</text>
+  <text x="255" y="431" font-size="10" fill="#333" font-family="monospace">}</text>
+  <text x="255" y="451" font-size="10" fill="#64748b">Domain modeling</text>
+  <text x="255" y="465" font-size="10" fill="#64748b">Arithmetic ops</text>
+
+  <!-- Tuple/Pair -->
+  <rect x="440" y="335" width="175" height="140" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="527" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Tuple / Pair</text>
+  <text x="450" y="375" font-size="10" fill="#333" font-family="monospace">record Pair&lt;A,B&gt;(</text>
+  <text x="450" y="389" font-size="10" fill="#333" font-family="monospace">  A first,</text>
+  <text x="450" y="403" font-size="10" fill="#333" font-family="monospace">  B second) {}</text>
+  <text x="450" y="425" font-size="10" fill="#64748b">Stream intermediaries</text>
+  <text x="450" y="439" font-size="10" fill="#64748b">Multiple return values</text>
+  <text x="450" y="453" font-size="10" fill="#64748b">Map entries</text>
+
+  <!-- Configuration -->
+  <rect x="635" y="335" width="175" height="140" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="722" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Configuration</text>
+  <text x="645" y="375" font-size="10" fill="#333" font-family="monospace">record Config(</text>
+  <text x="645" y="389" font-size="10" fill="#333" font-family="monospace">  String host,</text>
+  <text x="645" y="403" font-size="10" fill="#333" font-family="monospace">  int port,</text>
+  <text x="645" y="417" font-size="10" fill="#333" font-family="monospace">  Duration timeout)</text>
+  <text x="645" y="437" font-size="10" fill="#64748b">Immutable settings</text>
+  <text x="645" y="451" font-size="10" fill="#64748b">Environment configs</text>
+
+  <!-- Sealed Hierarchy -->
+  <rect x="830" y="335" width="130" height="140" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="895" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">AST / JSON</text>
+  <text x="840" y="375" font-size="10" fill="#333" font-family="monospace">sealed interface</text>
+  <text x="840" y="389" font-size="10" fill="#333" font-family="monospace">  JsonValue</text>
+  <text x="840" y="407" font-size="10" fill="#333" font-family="monospace">record Str(...)</text>
+  <text x="840" y="421" font-size="10" fill="#333" font-family="monospace">record Num(...)</text>
+  <text x="840" y="435" font-size="10" fill="#333" font-family="monospace">record Bool(...)</text>
+  <text x="840" y="455" font-size="10" fill="#64748b">Exhaustive match</text>
+
+  <!-- ════ Advanced Features ════ -->
+  <rect x="30" y="510" width="940" height="175" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1" filter="url(#ds)"/>
+  <text x="500" y="535" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Advanced Features</text>
+
+  <rect x="50" y="550" width="210" height="120" rx="6" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.2"/>
+  <text x="155" y="570" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Compact Constructor</text>
+  <text x="60" y="590" font-size="10" fill="#333" font-family="monospace">record Age(int val) {</text>
+  <text x="60" y="604" font-size="10" fill="#c3e88d" font-family="monospace">  Age { if (val &lt; 0) throw... }</text>
+  <text x="60" y="618" font-size="10" fill="#333" font-family="monospace">}</text>
+  <text x="60" y="640" font-size="10" fill="#64748b">Validation without repeating</text>
+  <text x="60" y="654" font-size="10" fill="#64748b">params in constructor body</text>
+
+  <rect x="280" y="550" width="210" height="120" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="385" y="570" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Static Members</text>
+  <text x="290" y="590" font-size="10" fill="#333" font-family="monospace">record Money(double amt,</text>
+  <text x="290" y="604" font-size="10" fill="#333" font-family="monospace">  String cur) {</text>
+  <text x="290" y="618" font-size="10" fill="#c3e88d" font-family="monospace">  static Money ZERO = ...</text>
+  <text x="290" y="632" font-size="10" fill="#c3e88d" font-family="monospace">  static Money usd(d) {...}</text>
+  <text x="290" y="646" font-size="10" fill="#333" font-family="monospace">}</text>
+  <text x="290" y="664" font-size="10" fill="#64748b">Factory methods, constants</text>
+
+  <rect x="510" y="550" width="210" height="120" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="615" y="570" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Custom Methods</text>
+  <text x="520" y="590" font-size="10" fill="#333" font-family="monospace">record Temp(double c) {</text>
+  <text x="520" y="604" font-size="10" fill="#c3e88d" font-family="monospace">  double f() { return c*9/5+32;}</text>
+  <text x="520" y="618" font-size="10" fill="#c3e88d" font-family="monospace">  boolean isFreezing() {...}</text>
+  <text x="520" y="632" font-size="10" fill="#333" font-family="monospace">}</text>
+  <text x="520" y="654" font-size="10" fill="#64748b">Computed properties</text>
+  <text x="520" y="668" font-size="10" fill="#64748b">Domain logic</text>
+
+  <rect x="740" y="550" width="210" height="120" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="845" y="570" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">Interfaces &amp; Sealed</text>
+  <text x="750" y="590" font-size="10" fill="#333" font-family="monospace">sealed interface Expr</text>
+  <text x="750" y="604" font-size="10" fill="#333" font-family="monospace">  permits Add, Mul, Neg {}</text>
+  <text x="750" y="622" font-size="10" fill="#c3e88d" font-family="monospace">record Add(E l, E r) implements Expr</text>
+  <text x="750" y="636" font-size="10" fill="#c3e88d" font-family="monospace">record Mul(E l, E r) implements Expr</text>
+  <text x="750" y="654" font-size="10" fill="#64748b">Exhaustive pattern matching</text>
+</svg>
